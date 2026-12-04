@@ -38,4 +38,4 @@ allure serve allure-results
 
 ## Примечание
 
-Базовый URL API: `https://stellarburgers.nomoreparties.site`.
+Базовый URL API: `https://stellarburgers.education-services.ru`.

@@ -3,7 +3,7 @@ import allure
 
 
 class BaseClient:
-    BASE_URL = 'https://stellarburgers.nomoreparties.site'
+    BASE_URL = 'https://stellarburgers.education-services.ru'
 
     def __init__(self):
         self.session = requests.Session()

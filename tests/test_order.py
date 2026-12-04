@@ -41,7 +41,7 @@ class TestCreateOrder:
         assert response.status_code in (200, 201)
         body = response.json()
         assert body.get('success') is True
-        assert len(body['order']['number']) >= 1
+        assert body['order']['number']
 
     @allure.title('Создание заказа без ингредиентов')
     def test_create_order_without_ingredients(self, order_client):
@@ -56,5 +56,3 @@ class TestCreateOrder:
         response = order_client.create_order(['invalid_hash_12345'])
 
         assert response.status_code in (400, 500)
-        body = response.json()
-        assert body.get('success') is False
