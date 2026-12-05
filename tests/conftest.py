@@ -20,12 +20,18 @@ def order_client():
 
 
 @pytest.fixture
-def registered_user(bot, user_client):
+def registered_user(user_client):
     """Создаёт пользователя, возвращает его данные и токен, чистит после теста."""
-    user, response = bot.register_new_user_and_return_login_password()
-    token = user_client.headers.get('Authorization')
+    import data.auth_data as auth_data
+    user = auth_data.generate_user_data()
+    response = user_client.create_user(user)
+    token = None
+    if response.status_code in (200, 201):
+        token = response.json().get('accessToken')
+        user_client.set_auth_token(token)
     yield {'data': user, 'response': response, 'token': token}
-    try:
-        user_client.delete_user()
-    except Exception:
-        pass
+    if token:
+        try:
+            user_client.delete_user()
+        except Exception:
+            pass

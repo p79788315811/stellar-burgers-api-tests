@@ -1,18 +1,18 @@
 import allure
 
 from src.clients import OrderClient
-from src.api_methods import Bot
 
 
-@allure.feature('Создание заказа')
+@allure.feature('РЎРѕР·РґР°РЅРёРµ Р·Р°РєР°Р·Р°')
 class TestCreateOrder:
-    @allure.title('Создание заказа с авторизацией')
-    def test_create_order_authorized(self, registered_user, order_client, bot):
+    @allure.title('РЎРѕР·РґР°РЅРёРµ Р·Р°РєР°Р·Р° СЃ Р°РІС‚РѕСЂРёР·Р°С†РёРµРј')
+    def test_create_order_authorized(self, registered_user, order_client):
         token = registered_user['token']
         order_client.set_auth_token(token)
-        ingredients = bot.get_random_ingredient_hashes(2)
+        ingredients = order_client.get_ingredients().json()['data']
+        hashes = [ingredient['_id'] for ingredient in ingredients[:2]]
 
-        response = order_client.create_order(ingredients)
+        response = order_client.create_order(hashes)
 
         assert response.status_code in (200, 201)
         body = response.json()
@@ -55,4 +55,4 @@ class TestCreateOrder:
     def test_create_order_with_invalid_hash(self, order_client):
         response = order_client.create_order(['invalid_hash_12345'])
 
-        assert response.status_code in (400, 500)
+        assert response.status_code == 500
