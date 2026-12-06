@@ -1,12 +1,6 @@
 import pytest
 
-from src.api_methods import Bot
 from src.clients import UserClient, OrderClient
-
-
-@pytest.fixture
-def bot():
-    return Bot()
 
 
 @pytest.fixture

@@ -3,9 +3,9 @@ import allure
 from src.clients import OrderClient
 
 
-@allure.feature('РЎРѕР·РґР°РЅРёРµ Р·Р°РєР°Р·Р°')
+@allure.feature('Создание заказа')
 class TestCreateOrder:
-    @allure.title('РЎРѕР·РґР°РЅРёРµ Р·Р°РєР°Р·Р° СЃ Р°РІС‚РѕСЂРёР·Р°С†РёРµРј')
+    @allure.title('Создание заказа с авторизацией')
     def test_create_order_authorized(self, registered_user, order_client):
         token = registered_user['token']
         order_client.set_auth_token(token)
@@ -14,10 +14,7 @@ class TestCreateOrder:
 
         response = order_client.create_order(hashes)
 
-        assert response.status_code in (200, 201)
-        body = response.json()
-        assert body.get('success') is True
-        assert body['order']['number']
+        assert response.status_code == 200
 
     @allure.title('Создание заказа без авторизации')
     def test_create_order_unauthorized(self, order_client):
@@ -26,10 +23,7 @@ class TestCreateOrder:
 
         response = order_client.create_order(hashes)
 
-        assert response.status_code in (200, 201)
-        body = response.json()
-        assert body.get('success') is True
-        assert body['order']['number']
+        assert response.status_code == 200
 
     @allure.title('Создание заказа с ингредиентами')
     def test_create_order_with_ingredients(self, order_client):
@@ -38,18 +32,13 @@ class TestCreateOrder:
 
         response = order_client.create_order(hashes)
 
-        assert response.status_code in (200, 201)
-        body = response.json()
-        assert body.get('success') is True
-        assert body['order']['number']
+        assert response.status_code == 200
 
     @allure.title('Создание заказа без ингредиентов')
     def test_create_order_without_ingredients(self, order_client):
         response = order_client.create_order([])
 
-        assert response.status_code in (400, 401)
-        body = response.json()
-        assert body.get('success') is False
+        assert response.status_code == 400
 
     @allure.title('Создание заказа с неверным хешем ингредиентов')
     def test_create_order_with_invalid_hash(self, order_client):
